@@ -102,3 +102,12 @@ main {
 .campo input, .campo textarea { padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
 .detalle dt { font-weight: 700; margin-top: 0.8rem; }
 .detalle dd { margin: 0.2rem 0 0; }
+
+/* Actividad 7: errores de validación y mensajes flash */
+.alert { padding: 0.6rem 0.9rem; border-radius: 4px; }
+.alert ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+.alert p { margin: 0; }
+.alert-danger { background: #fdecea; color: #8a1c14; border: 1px solid #f5c2bd; }
+.alert-success { background: #e8f5e9; color: #1b5e20; border: 1px solid #b9dfbb; }
+small.alert { display: block; padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+.flash { margin-bottom: 1.2rem; }

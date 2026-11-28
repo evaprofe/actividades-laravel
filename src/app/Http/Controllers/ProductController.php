@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreProductRequest;
 use App\Models\Product;
-use Illuminate\Http\Request;
+use Illuminate\Database\QueryException;
 
 class ProductController extends Controller
 {
@@ -26,19 +27,19 @@ class ProductController extends Controller
     }
 
     /**
-     * POST /product → guarda el producto nuevo.
-     * (En la actividad 7 añadiremos la validación.)
+     * POST /product → valida (StoreProductRequest) y guarda el producto nuevo.
+     * Si la validación falla, Laravel vuelve al formulario y este método no se ejecuta.
      */
-    public function store(Request $request)
+    public function store(StoreProductRequest $request)
     {
-        Product::create($request->only(['name', 'description', 'price', 'stock']));
+        Product::create($request->validated());
 
-        return redirect()->route('product.index');
+        return redirect()->route('product.index')
+            ->with('success', 'Producto creado correctamente.');
     }
 
     /**
      * GET /product/{product} → detalle de un producto.
-     * Laravel busca el producto por su id automáticamente (route model binding).
      */
     public function show(Product $product)
     {
@@ -54,22 +55,30 @@ class ProductController extends Controller
     }
 
     /**
-     * PUT /product/{product} → guarda los cambios.
+     * PUT /product/{product} → valida y guarda los cambios.
      */
-    public function update(Request $request, Product $product)
+    public function update(StoreProductRequest $request, Product $product)
     {
-        $product->update($request->only(['name', 'description', 'price', 'stock']));
+        $product->update($request->validated());
 
-        return redirect()->route('product.show', $product);
+        return redirect()->route('product.index')
+            ->with('success', 'Producto actualizado correctamente.');
     }
 
     /**
      * DELETE /product/{product} → borra el producto.
+     * Si la base de datos no deja borrarlo, se muestra un mensaje de error.
      */
     public function destroy(Product $product)
     {
-        $product->delete();
+        try {
+            $product->delete();
+        } catch (QueryException $e) {
+            return redirect()->route('product.index')
+                ->with('error', 'No se ha podido eliminar el producto.');
+        }
 
-        return redirect()->route('product.index');
+        return redirect()->route('product.index')
+            ->with('success', 'Producto eliminado correctamente.');
     }
 }
