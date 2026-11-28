@@ -91,3 +91,14 @@ main {
 .tabla th, .tabla td { padding: 0.45rem 0.7rem; border-bottom: 1px solid #e3e3e3; text-align: left; }
 .tabla thead th { background: var(--tinta); color: #fff; }
 .tabla tbody tr:nth-child(even) { background: #f6f3ee; }
+
+/* Actividad 6: CRUD de productos */
+.acciones { display: flex; gap: 0.8rem; align-items: center; }
+.acciones form { margin: 0; }
+.enlace-borrar { background: none; border: none; color: var(--rojo); cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
+.formulario { max-width: 520px; display: flex; flex-direction: column; gap: 1rem; }
+.formulario .boton { align-self: flex-start; border: none; cursor: pointer; font: inherit; }
+.campo { display: flex; flex-direction: column; gap: 0.3rem; }
+.campo input, .campo textarea { padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+.detalle dt { font-weight: 700; margin-top: 0.8rem; }
+.detalle dd { margin: 0.2rem 0 0; }

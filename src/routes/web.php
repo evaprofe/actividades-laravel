@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\ProductController;
 use App\Models\Employee;
 use Illuminate\Support\Facades\Route;
 
@@ -31,3 +32,6 @@ Route::get('/employees/by-id', [EmployeeController::class, 'byId'])->name('emplo
 Route::get('/employees/by-lastname', [EmployeeController::class, 'byLastName'])->name('employees.byLastName');
 Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStartsWith'])->name('employees.starts');
 Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn'])->name('employees.born');
+
+// Actividad 6: CRUD de productos (7 rutas: index, create, store, show, edit, update, destroy)
+Route::resource('product', ProductController::class);
