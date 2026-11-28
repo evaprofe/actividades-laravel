@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Employee;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -14,10 +15,14 @@ class EmployeeFactory extends Factory
      */
     public function definition(): array
     {
+        // La clave no es autoincremental: la damos nosotros.
+        // Empezamos en el mayor emp_id que ya hay en la tabla + 1 (y como mínimo en 1000),
+        // así nunca se repite aunque ejecutes el seeder varias veces.
+        static $siguienteId = null;
+        $siguienteId ??= max(1000, (int) Employee::max('emp_id') + 1);
+
         return [
-            // La clave no es autoincremental: la generamos nosotros, única y
-            // a partir de 1000 para no chocar con los empleados que ya existen.
-            'emp_id' => fake()->unique()->numberBetween(1000, 9999),
+            'emp_id' => $siguienteId++,
             'emp_firstname' => fake()->firstName(),
             'emp_lastname' => fake()->lastName() . ' ' . fake()->lastName(),
             'emp_birth_date' => fake()->dateTimeBetween('-60 years', '-20 years'),
