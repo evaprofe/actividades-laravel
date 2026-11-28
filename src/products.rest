@@ -1,0 +1,55 @@
+### Actividad 8 · Pruebas de la API de productos (extensión REST Client de VS Code)
+### Pulsa "Send Request" encima de cada petición.
+
+@base = http://localhost:8080/api
+@id = 1
+
+### 1. Listar todos los productos → 200
+GET {{base}}/products
+Accept: application/json
+
+### 2. Crear un producto → 201
+POST {{base}}/products
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Palillos de bambú",
+    "description": "Juego de cinco pares de palillos lacados.",
+    "price": 9.95,
+    "stock": 40
+}
+
+### 3. Crear con datos incorrectos → 422 con los errores
+POST {{base}}/products
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Pa",
+    "price": -3
+}
+
+### 4. Ver un producto (cambia @id arriba por uno que exista) → 200
+GET {{base}}/products/{{id}}
+Accept: application/json
+
+### 5. Producto que no existe → 404
+GET {{base}}/products/99999
+Accept: application/json
+
+### 6. Modificar un producto → 200
+PUT {{base}}/products/{{id}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Palillos de bambú (edición especial)",
+    "description": "Juego de cinco pares de palillos lacados en rojo.",
+    "price": 12.50,
+    "stock": 25
+}
+
+### 7. Eliminar un producto → 204
+DELETE {{base}}/products/{{id}}
+Accept: application/json

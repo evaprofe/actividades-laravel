@@ -20,7 +20,9 @@
     </dl>
 
     <p class="acciones">
-        <a class="boton" href="{{ route('product.edit', $product) }}">Editar</a>
+        @if (auth()->user()?->isAdmin())
+            <a class="boton" href="{{ route('product.edit', $product) }}">Editar</a>
+        @endif
         <a href="{{ route('product.index') }}">Volver al listado</a>
     </p>
 @endsection

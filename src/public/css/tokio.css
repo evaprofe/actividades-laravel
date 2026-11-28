@@ -111,3 +111,9 @@ main {
 .alert-success { background: #e8f5e9; color: #1b5e20; border: 1px solid #b9dfbb; }
 small.alert { display: block; padding: 0.3rem 0.6rem; font-size: 0.85rem; }
 .flash { margin-bottom: 1.2rem; }
+
+/* Actividad 11: zona de usuario en la barra */
+.nav__usuario { display: flex; align-items: center; gap: 0.8rem; color: #ddd; font-size: 0.9rem; }
+.nav__usuario form { margin: 0; }
+.nav__usuario button { background: none; border: 1px solid #777; color: #ddd; border-radius: 4px; padding: 0.2rem 0.6rem; cursor: pointer; font: inherit; }
+.nav__usuario button:hover { color: #fff; border-color: var(--rojo); }
