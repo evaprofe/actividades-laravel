@@ -46,4 +46,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Actividad 11: ¿es administrador?
+     * (role NO está en $fillable: así nadie puede hacerse admin desde un formulario.)
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
 }

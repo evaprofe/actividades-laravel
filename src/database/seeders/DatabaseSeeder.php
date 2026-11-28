@@ -23,5 +23,8 @@ class DatabaseSeeder extends Seeder
 
         // Actividad 9
         $this->call(EmployeeSeeder::class);
+
+        // Actividad 11
+        $this->call(AdminSeeder::class);
     }
 }
