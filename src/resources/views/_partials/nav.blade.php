@@ -1,0 +1,8 @@
+<nav class="nav">
+    <a class="nav__logo" href="{{ route('home') }}">東京 Tokio</a>
+    <ul>
+        <li><a href="{{ route('home') }}" @class(['activo' => request()->routeIs('home')])>Inicio</a></li>
+        <li><a href="{{ route('services') }}" @class(['activo' => request()->routeIs('services')])>Productos</a></li>
+        <li><a href="{{ route('contact') }}" @class(['activo' => request()->routeIs('contact')])>Contacto</a></li>
+    </ul>
+</nav>
