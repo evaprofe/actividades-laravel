@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Employee extends Model
 {
+    // Actividad 9: permite usar Employee::factory()
+    use HasFactory;
+
     // Nombre de la tabla (coincide con la convención, pero lo dejamos explícito)
     protected $table = 'employees';
 
