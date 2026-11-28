@@ -1,0 +1,8 @@
+# Lo que NO se envía a Docker al construir la imagen
+.git
+src/vendor
+src/node_modules
+src/.env
+src/public/build
+src/public/hot
+src/storage/logs/*.log
